@@ -1,16 +1,11 @@
-
 import java.util.Scanner;
-
 /**
- * Ejercicio 01: Con el objetivo practicar el uso del ciclo repetitivo for, se
- * propone que dado un límite, se presenten las siguientes figuras. Por ejemplo
- * si el límite es 4:
- *
+ * Ejercicio 01: Escriba un programa que permita presentar la siguiente serie:
+ * 1/2, 1/3, 2/5, 3/7, 5/11, 8/13, . . . fibonaccis / primos
  * @author Adrian Uchuari- Damiel Rios
  * @version 1.0
  */
 public class Ejercicio02_Serie {
-
     public static void main(String[] args) {
         Scanner tcl = new Scanner(System.in);
         boolean esPrimo = true;
@@ -18,29 +13,28 @@ public class Ejercicio02_Serie {
         System.out.print("Deme limite: ");
         lim = tcl.nextInt();
         for (int i = 0; i < lim; i++) {
-            System.out.print(fib + ", ");
-            fib = a + b;
-            a = b;
-            b = fib;
+            while (contP <= lim) {
+                for (int j = 2; j < numrs; j++) {
+                    if (numrs % j == 0) {
+                        esPrimo = false;
+                        break;
+                    }
+                }
+                if (esPrimo == true) {
+                    System.out.print(fib + "/" + numrs + ", ");
+                    contP++;
+                    fib = a + b;
+                    a = b;
+                    b = fib;
+                }
+                numrs++;
+                esPrimo = true;
+            }
         }
         System.out.println("");
-        while (contP <= lim) {
-            for (int i = 2; i < numrs; i++) {
-                if (numrs % i == 0) {
-                    esPrimo = false;
-                    break;
-                }
-            }
-            if (esPrimo == true) {
-                System.out.print(numrs + ", ");
-                contP++;
-            }
-            numrs++;
-            esPrimo = true;
-        }
     }
 }
-/***
- * EVIDENCIA DEL RUN:
- * Pegue aquí la evidencia de la ejecución del .java
+/**
+ * *
+ * EVIDENCIA DEL RUN: Pegue aquí la evidencia de la ejecución del .java
  */
